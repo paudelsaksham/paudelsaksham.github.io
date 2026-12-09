@@ -16,9 +16,12 @@ if (themeToggle) {
   themeToggle.addEventListener("click", () => {
     const isDark = document.documentElement.dataset.theme !== "dark";
     document.documentElement.dataset.theme = isDark ? "dark" : "light";
-    themeToggle.setAttribute("aria-checked", String(isDark));
-    themeToggle.title = isDark ? "Light mode" : "Dark mode";
+    const label = isDark ? "Switch to light mode" : "Switch to dark mode";
+    themeToggle.setAttribute("aria-pressed", String(isDark));
+    themeToggle.setAttribute("aria-label", label);
+    themeToggle.title = label;
     if (themeColor) themeColor.content = isDark ? "#121714" : "#fbfaf7";
+    document.dispatchEvent(new Event("themechange"));
   });
 }
 
@@ -73,41 +76,6 @@ if ("IntersectionObserver" in window && !reduceMotion) {
   revealEls.forEach((el) => revealObserver.observe(el));
 } else {
   revealEls.forEach((el) => el.classList.add("in-view"));
-}
-
-/* ---------- horizontal tray navigation ---------- */
-const tray = document.getElementById("tray");
-const prevBtn = document.getElementById("prevBtn");
-const nextBtn = document.getElementById("nextBtn");
-
-function trayStep() {
-  if (!tray) return 440;
-  const card = tray.querySelector(".proto");
-  if (!card) return 440;
-  const styles = getComputedStyle(tray);
-  const gap = parseFloat(styles.columnGap || styles.gap) || 20;
-  return card.getBoundingClientRect().width + gap;
-}
-
-function updateTrayButtons() {
-  if (!tray || !prevBtn || !nextBtn) return;
-  const maxScroll = tray.scrollWidth - tray.clientWidth;
-  prevBtn.disabled = tray.scrollLeft <= 2;
-  nextBtn.disabled = tray.scrollLeft >= maxScroll - 2;
-}
-
-if (tray && prevBtn && nextBtn) {
-  prevBtn.addEventListener("click", () => tray.scrollBy({ left: -trayStep(), behavior: "smooth" }));
-  nextBtn.addEventListener("click", () => tray.scrollBy({ left: trayStep(), behavior: "smooth" }));
-  tray.addEventListener("scroll", updateTrayButtons, { passive: true });
-  tray.addEventListener("keydown", (event) => {
-    if (event.target !== tray) return;
-    if (event.key !== "ArrowRight" && event.key !== "ArrowLeft") return;
-    event.preventDefault();
-    tray.scrollBy({ left: (event.key === "ArrowRight" ? 1 : -1) * trayStep(), behavior: "smooth" });
-  });
-  window.addEventListener("resize", updateTrayButtons);
-  requestAnimationFrame(updateTrayButtons);
 }
 
 /* ============================================================
@@ -406,12 +374,10 @@ if (tray && prevBtn && nextBtn) {
   });
 })();
 
-/* ============================================================
-   Ambient field — soft drifting motes + ripples
-   ============================================================ */
+/* ---------- koi pond background ---------- */
 (() => {
   const hero = document.getElementById("home");
-  const canvas = document.getElementById("ambient");
+  const canvas = document.getElementById("pondBackground");
   if (!hero || !canvas) return;
 
   const ctx = canvas.getContext("2d");
@@ -419,76 +385,129 @@ if (tray && prevBtn && nextBtn) {
 
   let width = 0;
   let height = 0;
-  let parts = [];
+  let fishes = [];
   const ripples = [];
-  const pointer = { x: -9999, y: -9999 };
   let rafId = null;
+  let lastTime = 0;
+  let accent = "#2b5b45";
 
-  function initParts() {
-    const count = Math.max(16, Math.min(40, Math.round(width / 40)));
-    parts = Array.from({ length: count }, () => ({
+  function seedFish() {
+    const count = Math.max(3, Math.min(6, Math.round(width / 280)));
+    const baseLength = Math.min(78, Math.max(38, width * .055));
+    fishes = Array.from({ length: count }, () => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: 0.8 + Math.random() * 2.6,
-      vx: (Math.random() - 0.5) * 0.16,
-      vy: (Math.random() - 0.5) * 0.16,
-      a: 0.12 + Math.random() * 0.3,
-      hue: Math.random() > 0.62 ? "43,91,69" : "27,28,30",
+      length: baseLength * (.72 + Math.random() * .48),
+      speed: .009 + Math.random() * .014,
+      direction: Math.random() > .5 ? 1 : -1,
+      phase: Math.random() * Math.PI * 2,
+      opacity: .35 + Math.random() * .18,
+      patch: Math.random() > .5 ? "#bd6045" : "#b99852",
+      flee: 0,
     }));
   }
 
-  function draw() {
+  function bodyPath(fish) {
+    const thickness = fish.length * .22;
+    ctx.beginPath();
+    ctx.moveTo(-fish.length * .4, 0);
+    ctx.bezierCurveTo(
+      -fish.length * .16, -thickness * .62,
+      fish.length * .18, -thickness * .56,
+      fish.length * .45, 0
+    );
+    ctx.bezierCurveTo(
+      fish.length * .18, thickness * .56,
+      -fish.length * .16, thickness * .62,
+      -fish.length * .4, 0
+    );
+    ctx.closePath();
+  }
+
+  function drawFish(fish, time, stroke) {
+    const thickness = fish.length * .22;
+    const tailWave = Math.sin(time * .004 + fish.phase);
+
+    ctx.save();
+    ctx.translate(fish.x, fish.y + Math.sin(time * .0005 + fish.phase) * 4);
+    ctx.scale(fish.direction, 1);
+    ctx.globalAlpha = fish.opacity;
+
+    ctx.save();
+    ctx.translate(-fish.length * .34, 0);
+    ctx.rotate(tailWave * .3);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(-fish.length * .12, -thickness * .45, -fish.length * .3, -thickness * .74);
+    ctx.quadraticCurveTo(-fish.length * .25, 0, -fish.length * .3, thickness * .74);
+    ctx.quadraticCurveTo(-fish.length * .12, thickness * .45, 0, 0);
+    ctx.fillStyle = "#eee9dc";
+    ctx.fill();
+    ctx.restore();
+
+    bodyPath(fish);
+    ctx.fillStyle = "#f4efe3";
+    ctx.fill();
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    ctx.save();
+    bodyPath(fish);
+    ctx.clip();
+    ctx.fillStyle = fish.patch;
+    ctx.beginPath();
+    ctx.ellipse(fish.length * .08, 0, fish.length * .13, thickness * .35, -.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(-fish.length * .19, thickness * .08, fish.length * .075, thickness * .25, .3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+
+    ctx.fillStyle = "#27342b";
+    ctx.beginPath();
+    ctx.arc(fish.length * .34, -thickness * .12, Math.max(1, fish.length * .018), 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.restore();
+  }
+
+  function draw(time = 0, delta = 0) {
     ctx.clearRect(0, 0, width, height);
 
     for (let i = ripples.length - 1; i >= 0; i -= 1) {
       const rip = ripples[i];
-      rip.r += 1.7;
-      rip.a *= 0.965;
-      if (rip.r > 160 || rip.a < 0.01) {
+      rip.r += delta * .07;
+      rip.a *= Math.pow(.975, delta / 16);
+      if (rip.r > 140 || rip.a < .01) {
         ripples.splice(i, 1);
         continue;
       }
       ctx.beginPath();
       ctx.arc(rip.x, rip.y, rip.r, 0, Math.PI * 2);
-      ctx.strokeStyle = `rgba(43,91,69,${rip.a})`;
+      ctx.strokeStyle = accent;
+      ctx.globalAlpha = rip.a;
       ctx.lineWidth = 1;
       ctx.stroke();
+      ctx.globalAlpha = 1;
     }
 
-    for (const p of parts) {
-      if (!reduceMotion) {
-        p.x += p.vx;
-        p.y += p.vy;
-
-        const dx = p.x - pointer.x;
-        const dy = p.y - pointer.y;
-        const dist2 = dx * dx + dy * dy;
-        if (dist2 < 130 * 130 && dist2 > 0.01) {
-          const dist = Math.sqrt(dist2);
-          const force = (130 - dist) / 130;
-          p.x += (dx / dist) * force * 0.9;
-          p.y += (dy / dist) * force * 0.9;
-        }
-
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-        if (p.y < -10) p.y = height + 10;
-        if (p.y > height + 10) p.y = -10;
+    for (const fish of fishes) {
+      if (!reduceMotion && delta > 0) {
+        const speed = fish.speed * (fish.flee > 0 ? 3 : 1);
+        fish.x += fish.direction * speed * delta;
+        fish.flee = Math.max(0, fish.flee - delta);
+        if (fish.direction > 0 && fish.x > width + fish.length) fish.x = -fish.length;
+        if (fish.direction < 0 && fish.x < -fish.length) fish.x = width + fish.length;
       }
-
-      const radius = p.r * 3.2;
-      const glow = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, radius);
-      glow.addColorStop(0, `rgba(${p.hue},${p.a})`);
-      glow.addColorStop(1, `rgba(${p.hue},0)`);
-      ctx.fillStyle = glow;
-      ctx.beginPath();
-      ctx.arc(p.x, p.y, radius, 0, Math.PI * 2);
-      ctx.fill();
+      drawFish(fish, time, accent);
     }
   }
 
-  function loop() {
-    draw();
+  function loop(time) {
+    const delta = lastTime ? Math.min(time - lastTime, 40) : 16;
+    lastTime = time;
+    draw(time, delta);
     rafId = requestAnimationFrame(loop);
   }
 
@@ -500,32 +519,28 @@ if (tray && prevBtn && nextBtn) {
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    if (!parts.length) initParts();
-    if (reduceMotion) draw();
+    seedFish();
+    if (reduceMotion) draw(lastTime, 0);
   }
 
-  hero.addEventListener("pointermove", (event) => {
+  hero.addEventListener("pointerdown", (event) => {
+    if (reduceMotion || !(event.target instanceof Element) || event.target.closest("a, button")) return;
     const rect = hero.getBoundingClientRect();
-    pointer.x = event.clientX - rect.left;
-    pointer.y = event.clientY - rect.top;
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    ripples.push({ x, y, r: 0, a: .4 });
+    for (const fish of fishes) {
+      if (Math.hypot(fish.x - x, fish.y - y) < fish.length * 1.3) {
+        fish.direction = fish.x >= x ? 1 : -1;
+        fish.flee = 700;
+      }
+    }
   });
 
-  hero.addEventListener("pointerleave", () => {
-    pointer.x = -9999;
-    pointer.y = -9999;
+  document.addEventListener("themechange", () => {
+    accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#2b5b45";
+    draw(lastTime, 0);
   });
-
-  if (!reduceMotion) {
-    hero.addEventListener("pointerdown", (event) => {
-      const rect = hero.getBoundingClientRect();
-      ripples.push({
-        x: event.clientX - rect.left,
-        y: event.clientY - rect.top,
-        r: 0,
-        a: 0.5,
-      });
-    });
-  }
 
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
@@ -537,6 +552,7 @@ if (tray && prevBtn && nextBtn) {
   });
 
   resize();
+  accent = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || accent;
   if (!reduceMotion) loop();
 
   if ("ResizeObserver" in window) {

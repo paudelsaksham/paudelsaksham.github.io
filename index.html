@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Saksham Paudel, a grade 8 student who loves numbers, chess, and building little things for the web.">
+  <meta name="description" content="Saksham Paudel is a grade 8 student in Nepal. He plays chess and builds small web projects.">
   <meta name="theme-color" content="#fbfaf7" id="themeColor">
   <title>saksham.</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1c1e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23fbfaf7' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
@@ -16,78 +16,76 @@
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
-    <nav class="nav-pill" aria-label="Sections">
-      <a class="nav-link is-active" href="#home" aria-label="Home" aria-current="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 10.6 12 3l9 7.6"/>
-          <path d="M5.2 9.4V21h13.6V9.4"/>
+    <div class="nav-pill">
+      <nav class="nav-links" aria-label="Sections">
+        <a class="nav-link is-active" href="#home" aria-label="Home" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 10.6 12 3l9 7.6"/>
+            <path d="M5.2 9.4V21h13.6V9.4"/>
+          </svg>
+          <span>Home</span>
+        </a>
+        <a class="nav-link" href="#projects" aria-label="Projects">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>
+          </svg>
+          <span>Projects</span>
+        </a>
+        <a class="nav-link" href="#playground" aria-label="Playground">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+            <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+            <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+            <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+            <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+          </svg>
+          <span>Playground</span>
+        </a>
+        <a class="nav-link" href="#contact" aria-label="Say hi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/>
+          </svg>
+          <span>Say hi</span>
+        </a>
+      </nav>
+      <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+        <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3z"/>
         </svg>
-        <span>Home</span>
-      </a>
-      <a class="nav-link" href="#projects" aria-label="Projects">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>
+        <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="4"/>
+          <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
         </svg>
-        <span>Projects</span>
-      </a>
-      <a class="nav-link" href="#playground" aria-label="Playground">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
-          <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
-          <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
-          <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
-        </svg>
-        <span>Playground</span>
-      </a>
-      <a class="nav-link" href="#contact" aria-label="Say hi">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/>
-        </svg>
-        <span>Say hi</span>
-      </a>
-    </nav>
+      </button>
+    </div>
   </header>
-  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" title="Dark mode">
-    <span class="theme-toggle-track" aria-hidden="true">
-      <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <circle cx="12" cy="12" r="4"/>
-        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
-      </svg>
-      <span class="theme-toggle-knob"></span>
-      <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
-        <path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3z"/>
-      </svg>
-    </span>
-  </button>
 
   <main>
     <section class="hero" id="home">
-      <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
-      <img class="hero-art" src="assets/chess.webp" alt="" aria-hidden="true" width="837" height="516" decoding="async">
-
-      <div class="intro">
-        <p class="hey">Hey,</p>
-        <h1>
-          I'm <span class="name" title="That's me">Saksham</span>, a grade&nbsp;8 student and
-          <span class="script-word">chess player</span>.
-        </h1>
-        <p class="lede">
-          I like
-          <span class="accent-word">solving problems<span class="accent-icon sigma">&#8721;</span></span>
-          and playing chess. The small details, like
-          <span class="accent-word">a single good move<span class="accent-icon knight-ico">&#9822;</span></span>,
-          are what make everything
-          <span class="accent-word">click<span class="accent-icon spark">&#10022;</span></span>.
-        </p>
-        <p class="contact">
-          Have a look around, or
-          <a href="#contact">say hi</a>.
-        </p>
+      <canvas class="pond-background" id="pondBackground" aria-hidden="true"></canvas>
+      <div class="hero-main">
+        <div class="intro">
+          <p class="hey">Hey,</p>
+          <h1>
+            I'm <span class="name" title="That's me">Saksham</span>, a grade&nbsp;8
+            <span class="student-word">student</span>.
+          </h1>
+          <p class="lede">I play chess, solve math problems, and build small projects for the web.</p>
+          <p class="contact">
+            Have a look around, or
+            <a href="#contact">say hi</a>.
+          </p>
+        </div>
+        <img class="hero-art" src="assets/chess.webp" alt="" aria-hidden="true" width="837" height="516" decoding="async">
       </div>
 
       <div class="hero-foot">
-        <span class="scroll-cue"><i></i>scroll</span>
-        <span class="hero-note">practising for the next tournament</span>
+        <span class="hero-note">
+          i am totally dumb
+          <svg class="hero-art-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 20c5-4 8-9 10-16"/>
+            <path d="m15 4 1 6m-1-6-6 1"/>
+          </svg>
+        </span>
       </div>
     </section>
 
@@ -95,39 +93,64 @@
       <div class="section-head">
         <div class="section-heading">
           <h2 class="section-title">projects</h2>
-          <p class="section-note">journals, experiments, and things I'm still building</p>
+          <p class="section-note">A photo journal, handwritten notes, and experiments you can try.</p>
         </div>
       </div>
 
-      <ul class="project-list">
+      <ul class="project-grid">
         <li>
-          <a class="project" href="https://github.com/paudelsaksham/Daily365" target="_blank" rel="noopener">
-            <span class="project-name">Daily365</span>
-            <span class="project-desc">A photo a day since October 2025.</span>
-            <span class="project-meta">photo journal, since 2025</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-            </svg>
+          <a class="project project--daily365" href="https://github.com/paudelsaksham/Daily365" target="_blank" rel="noopener">
+            <span class="project-art project-art--daily365" aria-hidden="true">
+              <span class="project-viewfinder"><span class="project-art-number">365</span></span>
+              <span class="project-art-caption">a photo a day</span>
+            </span>
+            <span class="project-content">
+              <span class="project-topline">
+                <span class="project-name">Daily365</span>
+                <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+                </svg>
+              </span>
+              <span class="project-desc">A photo a day since October 2025.</span>
+              <span class="project-meta">Photo journal</span>
+            </span>
           </a>
         </li>
         <li>
-          <a class="project" href="https://github.com/paudelsaksham/daily-logs" target="_blank" rel="noopener">
-            <span class="project-name">Daily logs</span>
-            <span class="project-desc">Handwritten pages about my days, one at a time, from Asoj 10 onward.</span>
-            <span class="project-meta">handwritten log, since 2025</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-            </svg>
+          <a class="project project--daily-logs" href="https://github.com/paudelsaksham/daily-logs" target="_blank" rel="noopener">
+            <span class="project-art project-art--daily-logs" aria-hidden="true">
+              <span class="project-note-sheet">
+                <span class="project-note-date">Asoj 10</span>
+                <span class="project-note-lines"></span>
+              </span>
+            </span>
+            <span class="project-content">
+              <span class="project-topline">
+                <span class="project-name">Daily logs</span>
+                <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+                </svg>
+              </span>
+              <span class="project-desc">Handwritten notes from Asoj 10 onward.</span>
+              <span class="project-meta">A notebook, kept online</span>
+            </span>
           </a>
         </li>
         <li>
-          <a class="project" href="#playground">
-            <span class="project-name">Playground</span>
-            <span class="project-desc">Seven tiny toys living on this page, including a knight, a clock, and a piano.</span>
-            <span class="project-meta">this site, 2026</span>
-            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
-            </svg>
+          <a class="project project--playground" href="#playground">
+            <span class="project-art project-art--playground" aria-hidden="true">
+              <span class="project-chessboard"><span class="project-knight">&#9822;</span></span>
+            </span>
+            <span class="project-content">
+              <span class="project-topline">
+                <span class="project-name">Playground</span>
+                <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+                </svg>
+              </span>
+              <span class="project-desc">Move the knight, play the piano, roll a die, or test the compass.</span>
+              <span class="project-meta">Little experiments, right here</span>
+            </span>
           </a>
         </li>
       </ul>
@@ -139,33 +162,13 @@
       <header class="section-head playground-head">
         <div class="section-heading">
           <h2 class="section-title">playground</h2>
-          <p class="section-note">small things to poke at</p>
-        </div>
-        <div class="tray-nav">
-          <button class="tray-btn" id="prevBtn" type="button" aria-label="Previous experiment" disabled>
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>
-            </svg>
-          </button>
-          <button class="tray-btn" id="nextBtn" type="button" aria-label="Next experiment">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
-            </svg>
-          </button>
+          <p class="section-note">Move a knight, play a note, or roll the dice.</p>
         </div>
       </header>
 
-      <ul class="tray" id="tray" tabindex="0" aria-label="Interactive experiments">
-        <!-- Feature image -->
-        <li class="proto" data-reveal>
-          <div class="surface surface--dark surface-feature">
-            <img class="feature-img" src="assets/chess.webp" alt="Chess artwork" width="837" height="516" decoding="async">
-          </div>
-          <p class="label">Chess</p>
-        </li>
-
+      <ul class="experiment-grid" aria-label="Interactive experiments">
         <!-- Knight -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface-knight">
             <div class="board" id="board" aria-hidden="true">
               <span class="landing" id="landing"></span>
@@ -181,7 +184,7 @@
         </li>
 
         <!-- Clock -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface--dark surface-clock">
             <div class="clock" id="clock">
               <div class="ticks" id="ticks"></div>
@@ -196,7 +199,7 @@
         </li>
 
         <!-- Piano -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface-piano">
             <div class="piano-head" aria-hidden="true">
               <span class="music-note">&#9835;</span>
@@ -224,7 +227,7 @@
         </li>
 
         <!-- Counter -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface-counter" id="counterCard" role="button" tabindex="0" aria-label="Tap counter">
             <button class="reset" id="resetBtn" type="button">reset</button>
             <div class="count-ring" aria-hidden="true"></div>
@@ -236,7 +239,7 @@
         </li>
 
         <!-- Dice -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface-dice">
             <button class="die" id="die" type="button" aria-label="Roll the dice" data-face="5">
               <span class="pip"></span><span class="pip"></span><span class="pip"></span>
@@ -249,7 +252,7 @@
         </li>
 
         <!-- Compass -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface-compass" id="compassCard">
             <div class="compass" id="compass">
               <span class="cardinal n">N</span>
@@ -270,7 +273,7 @@
         </li>
 
         <!-- Equalizer -->
-        <li class="proto" data-reveal>
+        <li class="experiment" data-reveal>
           <div class="surface surface--dark surface-eq" id="eqCard">
             <div class="eq" id="eq" aria-hidden="true"></div>
             <button class="eq-toggle" id="eqToggle" type="button" aria-pressed="false">
@@ -280,18 +283,13 @@
           <p class="label">Equalizer</p>
         </li>
       </ul>
-
-      <p class="swipe-hint" aria-hidden="true">drag to explore</p>
     </section>
 
     <section class="contact-section" id="contact">
       <div class="contact-inner">
         <h2 class="section-title contact-title">say hi</h2>
         <div class="contact-body">
-          <p class="contact-copy">
-            I'm always up for a game of chess, a tricky math problem, or a chat about
-            something you're making.
-          </p>
+          <p class="contact-copy">Send me a chess challenge or a math problem.</p>
           <a class="contact-btn" href="https://github.com/paudelsaksham" target="_blank" rel="noopener">
             Find me on GitHub
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -303,8 +301,13 @@
     </section>
 
     <footer class="footer">
-      <p class="peace">peace out</p>
-      <p class="colophon">&copy; <span id="year"></span> Saksham Paudel. Made with care. <a href="#home">Back to top</a></p>
+      <p class="colophon">&copy; <span id="year"></span> Saksham Paudel</p>
+      <a class="back-to-top" href="#home">
+        Back to top
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>
+        </svg>
+      </a>
     </footer>
   </main>
 
