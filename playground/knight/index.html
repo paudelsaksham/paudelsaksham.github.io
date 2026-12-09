@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="../shared.css">
   <link rel="stylesheet" href="style.css">
   <script defer src="../shared.js"></script>
-  <script defer src="app.js"></script>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
   <header class="project-header">
@@ -24,13 +24,49 @@
   <main class="project-main">
     <p class="project-kicker">Playground project</p>
     <h1>Knight</h1>
-    <p class="project-intro">A knight moves in an L. Tap the board and follow its next legal move.</p>
-    <section class="app-panel" aria-label="Knight chessboard">
-      <button class="board" id="board" type="button" aria-label="Move the knight to a legal square">
-        <span class="landing" id="landing" aria-hidden="true"></span>
-        <span class="knight" id="knight" aria-hidden="true">&#9822;</span>
-      </button>
-      <p class="app-status" id="knightStatus" aria-live="polite">The knight starts on e4.</p>
+    <p class="project-intro">Play a full game as White against the computer. Make a move and the bot will answer.</p>
+    <section class="app-panel" aria-label="Chess game">
+      <div class="game-toolbar">
+        <p class="game-status" id="gameStatus" role="status" aria-live="polite">Loading chess rules…</p>
+        <div class="game-actions">
+          <label class="difficulty-control" for="botLevel">
+            Bot
+            <select id="botLevel">
+              <option value="2">Casual</option>
+              <option value="3">Thoughtful</option>
+            </select>
+          </label>
+          <button class="game-button game-button--quiet" id="undoMove" type="button" disabled>Undo turn</button>
+          <button class="game-button" id="newGame" type="button">New game</button>
+        </div>
+      </div>
+      <div class="game-layout">
+        <div class="board-side">
+          <div class="chessboard" id="board" role="group" aria-label="Chessboard. You play White. Use the arrow keys to navigate, then Enter to select a square."></div>
+          <p class="board-caption"><span>White — you</span><span>Black — bot</span></p>
+        </div>
+        <aside class="game-sidebar" aria-label="Game details">
+          <div class="players">
+            <div class="player-row"><span class="player-piece" aria-hidden="true">♚</span><span>Bot</span><span class="player-color">Black</span></div>
+            <div class="player-row player-row--you"><span class="player-piece" aria-hidden="true">♔</span><span>You</span><span class="player-color">White</span></div>
+          </div>
+          <section class="moves-panel" aria-labelledby="movesTitle">
+            <h2 id="movesTitle">Moves</h2>
+            <ol class="move-list" id="moveList" aria-label="Move history"></ol>
+          </section>
+          <div class="promotion-picker" id="promotionPicker" role="group" aria-label="Choose a piece for promotion" hidden>
+            <p>Your pawn reached the end. Promote it to:</p>
+            <div class="promotion-options">
+              <button type="button" data-promotion="q" aria-label="Promote to queen">♕ Queen</button>
+              <button type="button" data-promotion="r" aria-label="Promote to rook">♖ Rook</button>
+              <button type="button" data-promotion="b" aria-label="Promote to bishop">♗ Bishop</button>
+              <button type="button" data-promotion="n" aria-label="Promote to knight">♘ Knight</button>
+            </div>
+            <button class="promotion-cancel" id="cancelPromotion" type="button">Cancel</button>
+          </div>
+          <p class="engine-credit">Chess rules by <a href="https://github.com/jhlywa/chess.js" target="_blank" rel="noopener noreferrer">chess.js</a>. The bot thinks in this tab.</p>
+        </aside>
+      </div>
     </section>
   </main>
   <footer class="project-footer">

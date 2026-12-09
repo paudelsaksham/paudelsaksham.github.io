@@ -24,17 +24,43 @@
   <main class="project-main">
     <p class="project-kicker">Playground project</p>
     <h1>Clock</h1>
-    <p class="project-intro">A small local-time clock, with a second hand that keeps its own pace.</p>
-    <section class="app-panel clock-panel" aria-label="Local time">
-      <div class="clock" aria-hidden="true">
-        <div class="ticks" id="ticks"></div>
-        <span class="hand hour" id="hourHand"></span>
-        <span class="hand minute" id="minuteHand"></span>
-        <span class="hand second" id="secondHand"></span>
-        <span class="pin"></span>
+    <p class="project-intro">A small clock for local time and a few places worth keeping an eye on.</p>
+    <section class="app-panel clock-panel" aria-label="World clock">
+      <div class="clock-toolbar">
+        <div class="clock-place">
+          <p id="placeName">Your local time</p>
+          <span id="zoneName"></span>
+        </div>
+        <label class="timezone-control" for="timezoneSelect">
+          <span>Time zone</span>
+          <select id="timezoneSelect">
+            <option value="local">Your local time</option>
+            <option value="Asia/Kathmandu">Kathmandu</option>
+            <option value="Europe/London">London</option>
+            <option value="America/New_York">New York</option>
+            <option value="Asia/Tokyo">Tokyo</option>
+          </select>
+        </label>
       </div>
-      <p class="digital" id="digital" aria-live="off">--:--:--</p>
-      <p class="app-status" id="dateText"></p>
+      <div class="clock-stage">
+        <div class="clock" aria-hidden="true">
+          <div class="ticks" id="ticks"></div>
+          <span class="clock-numeral clock-numeral--12">12</span>
+          <span class="clock-numeral clock-numeral--3">3</span>
+          <span class="clock-numeral clock-numeral--6">6</span>
+          <span class="clock-numeral clock-numeral--9">9</span>
+          <span class="hand hour" id="hourHand"></span>
+          <span class="hand minute" id="minuteHand"></span>
+          <span class="hand second" id="secondHand"></span>
+          <span class="pin"></span>
+        </div>
+        <div class="clock-readout">
+          <time class="digital" id="digital" aria-live="off">--:--:--</time>
+          <p class="app-status" id="dateText"></p>
+          <span class="readout-rule" aria-hidden="true"></span>
+          <p class="clock-note">The hands follow the selected time zone.</p>
+        </div>
+      </div>
     </section>
   </main>
   <footer class="project-footer">

@@ -24,26 +24,39 @@
   <main class="project-main">
     <p class="project-kicker">Playground project</p>
     <h1>Piano</h1>
-    <p class="project-intro">Tap a key, or use A–K for the white keys and W, E, T, Y, U for the black keys.</p>
+    <p class="project-intro">Choose an octave and a sound, then play with the keys or your keyboard. You can record a phrase and play it back.</p>
     <section class="app-panel piano-panel" aria-label="Playable piano">
-      <div class="piano" id="piano">
-        <div class="keys">
-          <button class="key white" type="button" data-freq="261.63" data-note="C" data-shortcut="a" aria-label="C, keyboard A" aria-keyshortcuts="A"></button>
-          <button class="key white" type="button" data-freq="293.66" data-note="D" data-shortcut="s" aria-label="D, keyboard S" aria-keyshortcuts="S"></button>
-          <button class="key white" type="button" data-freq="329.63" data-note="E" data-shortcut="d" aria-label="E, keyboard D" aria-keyshortcuts="D"></button>
-          <button class="key white" type="button" data-freq="349.23" data-note="F" data-shortcut="f" aria-label="F, keyboard F" aria-keyshortcuts="F"></button>
-          <button class="key white" type="button" data-freq="392.00" data-note="G" data-shortcut="g" aria-label="G, keyboard G" aria-keyshortcuts="G"></button>
-          <button class="key white" type="button" data-freq="440.00" data-note="A" data-shortcut="h" aria-label="A, keyboard H" aria-keyshortcuts="H"></button>
-          <button class="key white" type="button" data-freq="493.88" data-note="B" data-shortcut="j" aria-label="B, keyboard J" aria-keyshortcuts="J"></button>
-          <button class="key white" type="button" data-freq="523.25" data-note="C" data-shortcut="k" aria-label="C, keyboard K" aria-keyshortcuts="K"></button>
-          <button class="key black" type="button" data-freq="277.18" data-note="C sharp" data-shortcut="w" aria-label="C sharp, keyboard W" aria-keyshortcuts="W" style="left:12.5%"></button>
-          <button class="key black" type="button" data-freq="311.13" data-note="D sharp" data-shortcut="e" aria-label="D sharp, keyboard E" aria-keyshortcuts="E" style="left:25%"></button>
-          <button class="key black" type="button" data-freq="369.99" data-note="F sharp" data-shortcut="t" aria-label="F sharp, keyboard T" aria-keyshortcuts="T" style="left:50%"></button>
-          <button class="key black" type="button" data-freq="415.30" data-note="G sharp" data-shortcut="y" aria-label="G sharp, keyboard Y" aria-keyshortcuts="Y" style="left:62.5%"></button>
-          <button class="key black" type="button" data-freq="466.16" data-note="A sharp" data-shortcut="u" aria-label="A sharp, keyboard U" aria-keyshortcuts="U" style="left:75%"></button>
+      <div class="instrument-controls">
+        <label class="piano-select" for="octaveSelect">
+          <span>Octave</span>
+          <select id="octaveSelect">
+            <option value="3">C3–C4</option>
+            <option value="4" selected>C4–C5</option>
+            <option value="5">C5–C6</option>
+          </select>
+        </label>
+        <label class="piano-select" for="toneSelect">
+          <span>Sound</span>
+          <select id="toneSelect">
+            <option value="warm">Warm piano</option>
+            <option value="electric">Electric</option>
+            <option value="chime">Chime</option>
+          </select>
+        </label>
+        <button class="piano-control" id="sustainButton" type="button" aria-pressed="false">Sustain</button>
+        <div class="record-controls">
+          <button class="piano-control piano-control--record" id="recordButton" type="button" aria-pressed="false">Record</button>
+          <button class="piano-control" id="playRecording" type="button" disabled>Play recording</button>
+          <button class="piano-control piano-control--text" id="clearRecording" type="button" disabled>Clear</button>
         </div>
       </div>
-      <p class="app-status" id="pianoStatus" aria-live="polite">Sound begins after your first key press.</p>
+      <div class="piano" id="piano">
+        <div class="keys" id="keys" role="group" aria-label="One-octave piano keyboard"></div>
+      </div>
+      <div class="piano-footer">
+        <p class="app-status" id="pianoStatus" role="status" aria-live="polite">Play with A–K and W, E, T, Y, U, or tap the keys.</p>
+        <p class="keyboard-hint">White keys: A S D F G H J K · Black keys: W E T Y U</p>
+      </div>
     </section>
   </main>
   <footer class="project-footer">
