@@ -814,11 +814,17 @@ section[id] { scroll-margin-top: 96px; }
   letter-spacing: -.005em;
 }
 
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
 .contact-btn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  margin-top: 26px;
   padding: 14px 22px;
   border-radius: 999px;
   background: #f3efe4;
