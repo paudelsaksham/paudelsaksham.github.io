@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7" id="themeColor">
+  <title>Equalizer — Saksham's Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../shared.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="project-header">
+    <a class="back-link" href="../../index.html#playground">saksham.<span>playground</span></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l-1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+  </header>
+  <main class="project-main">
+    <p class="project-kicker">Playground project</p>
+    <h1>Equalizer</h1>
+    <p class="project-intro">Paste a YouTube link or video ID to choose a song. The bars move while it plays.</p>
+    <section class="app-panel equalizer-panel" aria-label="YouTube song player and equalizer">
+      <form class="song-picker" id="songForm" novalidate>
+        <label for="songInput">Choose a song</label>
+        <div class="song-picker-row">
+          <input
+            id="songInput"
+            name="song"
+            type="text"
+            autocomplete="url"
+            autocapitalize="none"
+            required
+            spellcheck="false"
+            aria-describedby="songHelp songError"
+            placeholder="Paste a YouTube link or video ID"
+          >
+          <button type="submit">Load song</button>
+        </div>
+        <p class="song-help" id="songHelp">
+          Search YouTube, then paste one video link or ID. The player starts with “Lori” by Pahenlo Batti Muni.
+          <a href="https://www.youtube.com/results?search_query=song" target="_blank" rel="noopener noreferrer">Find a song ↗</a>
+        </p>
+        <p class="song-error" id="songError" role="status"></p>
+      </form>
+      <div class="equalizer-stage" id="equalizerStage">
+        <div class="equalizer-bars" id="equalizerBars" aria-hidden="true"></div>
+      </div>
+      <div class="player-frame">
+        <iframe
+          id="youtubePlayer"
+          src="https://www.youtube-nocookie.com/embed/f_VdmVy7u4s?enablejsapi=1&amp;rel=0&amp;playsinline=1"
+          title="Lori - Pahenlo Batti Muni (Official Video)"
+          allow="accelerometer; encrypted-media; gyroscope; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <p class="app-status" id="playerStatus" role="status">Ready to play “Lori” by Pahenlo Batti Muni.</p>
+      <a class="song-link" id="songLink" href="https://www.youtube.com/watch?v=f_VdmVy7u4s" target="_blank" rel="noopener noreferrer">Open current song on YouTube <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <footer class="project-footer">
+    <p>&copy; <span id="year">2026</span> Saksham Paudel</p>
+    <a href="../../index.html#playground">Back to the playground</a>
+  </footer>
+</body>
+</html>

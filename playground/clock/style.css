@@ -1,0 +1,74 @@
+.clock-panel {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(28px, 6vw, 56px);
+  background: radial-gradient(100% 80% at 50% 0%, #2c2d30 0%, #161719 76%);
+  color: #f2f0ea;
+}
+
+.clock {
+  position: relative;
+  width: min(72vw, 340px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 12px rgba(255, 255, 255, .02), inset 0 0 42px rgba(0, 0, 0, .5), 0 25px 55px -32px #000;
+}
+
+.ticks,
+.tick { position: absolute; inset: 0; }
+
+.tick { transform: rotate(var(--rotation)); }
+
+.tick::before {
+  position: absolute;
+  top: 4.5%;
+  left: 50%;
+  width: 1px;
+  height: 5px;
+  background: rgba(255, 255, 255, .35);
+  content: "";
+  transform: translateX(-50%);
+}
+
+.tick.major::before {
+  top: 4%;
+  width: 2px;
+  height: 11px;
+  background: rgba(255, 255, 255, .78);
+}
+
+.hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  border-radius: 999px;
+  background: #f4f2ec;
+  transform: translateX(-50%) rotate(var(--rotation, 0deg));
+  transform-origin: 50% 100%;
+}
+
+.hand.hour { width: 5px; height: 23%; }
+.hand.minute { width: 3px; height: 33%; }
+.hand.second { width: 1.5px; height: 37%; background: #e77a5e; }
+
+.pin {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 12px;
+  aspect-ratio: 1;
+  border: 2px solid #161719;
+  border-radius: 50%;
+  background: #f4f2ec;
+  transform: translate(-50%, -50%);
+}
+
+.digital {
+  margin: 30px 0 0;
+  font-size: clamp(1.4rem, 4vw, 2rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .16em;
+}
+
+.clock-panel .app-status { margin-top: 8px; color: rgba(255, 255, 255, .65); }

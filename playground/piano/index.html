@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbfaf7" id="themeColor">
+  <title>Piano — Saksham's Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../shared.css">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="../shared.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="project-header">
+    <a class="back-link" href="../../index.html#playground">saksham.<span>playground</span></a>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3z"/></svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/></svg>
+    </button>
+  </header>
+  <main class="project-main">
+    <p class="project-kicker">Playground project</p>
+    <h1>Piano</h1>
+    <p class="project-intro">Tap a key, or use A–K for the white keys and W, E, T, Y, U for the black keys.</p>
+    <section class="app-panel piano-panel" aria-label="Playable piano">
+      <div class="piano" id="piano">
+        <div class="keys">
+          <button class="key white" type="button" data-freq="261.63" data-note="C" data-shortcut="a" aria-label="C, keyboard A" aria-keyshortcuts="A"></button>
+          <button class="key white" type="button" data-freq="293.66" data-note="D" data-shortcut="s" aria-label="D, keyboard S" aria-keyshortcuts="S"></button>
+          <button class="key white" type="button" data-freq="329.63" data-note="E" data-shortcut="d" aria-label="E, keyboard D" aria-keyshortcuts="D"></button>
+          <button class="key white" type="button" data-freq="349.23" data-note="F" data-shortcut="f" aria-label="F, keyboard F" aria-keyshortcuts="F"></button>
+          <button class="key white" type="button" data-freq="392.00" data-note="G" data-shortcut="g" aria-label="G, keyboard G" aria-keyshortcuts="G"></button>
+          <button class="key white" type="button" data-freq="440.00" data-note="A" data-shortcut="h" aria-label="A, keyboard H" aria-keyshortcuts="H"></button>
+          <button class="key white" type="button" data-freq="493.88" data-note="B" data-shortcut="j" aria-label="B, keyboard J" aria-keyshortcuts="J"></button>
+          <button class="key white" type="button" data-freq="523.25" data-note="C" data-shortcut="k" aria-label="C, keyboard K" aria-keyshortcuts="K"></button>
+          <button class="key black" type="button" data-freq="277.18" data-note="C sharp" data-shortcut="w" aria-label="C sharp, keyboard W" aria-keyshortcuts="W" style="left:12.5%"></button>
+          <button class="key black" type="button" data-freq="311.13" data-note="D sharp" data-shortcut="e" aria-label="D sharp, keyboard E" aria-keyshortcuts="E" style="left:25%"></button>
+          <button class="key black" type="button" data-freq="369.99" data-note="F sharp" data-shortcut="t" aria-label="F sharp, keyboard T" aria-keyshortcuts="T" style="left:50%"></button>
+          <button class="key black" type="button" data-freq="415.30" data-note="G sharp" data-shortcut="y" aria-label="G sharp, keyboard Y" aria-keyshortcuts="Y" style="left:62.5%"></button>
+          <button class="key black" type="button" data-freq="466.16" data-note="A sharp" data-shortcut="u" aria-label="A sharp, keyboard U" aria-keyshortcuts="U" style="left:75%"></button>
+        </div>
+      </div>
+      <p class="app-status" id="pianoStatus" aria-live="polite">Sound begins after your first key press.</p>
+    </section>
+  </main>
+  <footer class="project-footer">
+    <p>&copy; <span id="year">2026</span> Saksham Paudel</p>
+    <a href="../../index.html#playground">Back to the playground</a>
+  </footer>
+</body>
+</html>

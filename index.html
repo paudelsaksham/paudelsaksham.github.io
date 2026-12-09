@@ -148,7 +148,7 @@
                   <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
                 </svg>
               </span>
-              <span class="project-desc">Move the knight, play the piano, roll a die, or test the compass.</span>
+              <span class="project-desc">Move a knight, explore a clock, play notes, or listen to Lori.</span>
               <span class="project-meta">Little experiments, right here</span>
             </span>
           </a>
@@ -162,125 +162,42 @@
       <header class="section-head playground-head">
         <div class="section-heading">
           <h2 class="section-title">playground</h2>
-          <p class="section-note">Move a knight, play a note, or roll the dice.</p>
+          <p class="section-note">Four small projects, each with its own page.</p>
         </div>
       </header>
 
-      <ul class="experiment-grid" aria-label="Interactive experiments">
-        <!-- Knight -->
+      <ul class="experiment-grid" aria-label="Playground projects">
         <li class="experiment" data-reveal>
-          <div class="surface surface-knight">
-            <div class="board" id="board" aria-hidden="true">
-              <span class="landing" id="landing"></span>
-              <span class="knight" id="knight" aria-hidden="true">
-                <svg viewBox="0 0 100 100" aria-hidden="true">
-                  <text x="50" y="80" text-anchor="middle" font-size="90" font-family="Georgia, 'DejaVu Serif', 'Noto Sans Symbols 2', serif" fill="currentColor">&#9822;</text>
-                </svg>
-              </span>
-            </div>
-            <span class="hint">click to move</span>
-          </div>
-          <p class="label">Knight</p>
+          <a class="experiment-link" href="playground/knight/">
+            <span class="experiment-preview preview-knight" aria-hidden="true"><span class="mini-board">&#9822;</span></span>
+            <span class="experiment-name">Knight</span>
+            <span class="experiment-description">Hop between legal squares on a small chessboard.</span>
+            <span class="experiment-action">Open project <span aria-hidden="true">↗</span></span>
+          </a>
         </li>
-
-        <!-- Clock -->
         <li class="experiment" data-reveal>
-          <div class="surface surface--dark surface-clock">
-            <div class="clock" id="clock">
-              <div class="ticks" id="ticks"></div>
-              <span class="hand hour" id="hourHand"></span>
-              <span class="hand minute" id="minuteHand"></span>
-              <span class="hand second" id="secondHand"></span>
-              <span class="pin"></span>
-            </div>
-            <span class="digital" id="digital">--:--</span>
-          </div>
-          <p class="label">Clock</p>
+          <a class="experiment-link" href="playground/clock/">
+            <span class="experiment-preview preview-clock" aria-hidden="true"><span class="mini-clock"></span></span>
+            <span class="experiment-name">Clock</span>
+            <span class="experiment-description">A quiet clock with hands that follow your local time.</span>
+            <span class="experiment-action">Open project <span aria-hidden="true">↗</span></span>
+          </a>
         </li>
-
-        <!-- Piano -->
         <li class="experiment" data-reveal>
-          <div class="surface surface-piano">
-            <div class="piano-head" aria-hidden="true">
-              <span class="music-note">&#9835;</span>
-            </div>
-            <div class="piano" id="piano">
-              <div class="keys">
-                <button class="key white" type="button" data-freq="261.63" aria-label="C"></button>
-                <button class="key white" type="button" data-freq="293.66" aria-label="D"></button>
-                <button class="key white" type="button" data-freq="329.63" aria-label="E"></button>
-                <button class="key white" type="button" data-freq="349.23" aria-label="F"></button>
-                <button class="key white" type="button" data-freq="392.00" aria-label="G"></button>
-                <button class="key white" type="button" data-freq="440.00" aria-label="A"></button>
-                <button class="key white" type="button" data-freq="493.88" aria-label="B"></button>
-                <button class="key white" type="button" data-freq="523.25" aria-label="C"></button>
-                <button class="key black" type="button" data-freq="277.18" aria-label="C sharp" style="left:12.5%"></button>
-                <button class="key black" type="button" data-freq="311.13" aria-label="D sharp" style="left:25%"></button>
-                <button class="key black" type="button" data-freq="369.99" aria-label="F sharp" style="left:50%"></button>
-                <button class="key black" type="button" data-freq="415.30" aria-label="G sharp" style="left:62.5%"></button>
-                <button class="key black" type="button" data-freq="466.16" aria-label="A sharp" style="left:75%"></button>
-              </div>
-            </div>
-            <span class="hint">tap the keys</span>
-          </div>
-          <p class="label">Piano</p>
+          <a class="experiment-link" href="playground/piano/">
+            <span class="experiment-preview preview-piano" aria-hidden="true"><span class="mini-keys"></span></span>
+            <span class="experiment-name">Piano</span>
+            <span class="experiment-description">Play a few notes with your keyboard or mouse.</span>
+            <span class="experiment-action">Open project <span aria-hidden="true">↗</span></span>
+          </a>
         </li>
-
-        <!-- Counter -->
         <li class="experiment" data-reveal>
-          <div class="surface surface-counter" id="counterCard" role="button" tabindex="0" aria-label="Tap counter">
-            <button class="reset" id="resetBtn" type="button">reset</button>
-            <div class="count-ring" aria-hidden="true"></div>
-            <div class="count" id="count" aria-live="polite">0</div>
-            <div class="count-label">taps</div>
-            <span class="hint">click anywhere</span>
-          </div>
-          <p class="label">Counter</p>
-        </li>
-
-        <!-- Dice -->
-        <li class="experiment" data-reveal>
-          <div class="surface surface-dice">
-            <button class="die" id="die" type="button" aria-label="Roll the dice" data-face="5">
-              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
-              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
-              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
-            </button>
-            <span class="hint">click to roll</span>
-          </div>
-          <p class="label">Dice</p>
-        </li>
-
-        <!-- Compass -->
-        <li class="experiment" data-reveal>
-          <div class="surface surface-compass" id="compassCard">
-            <div class="compass" id="compass">
-              <span class="cardinal n">N</span>
-              <span class="cardinal e">E</span>
-              <span class="cardinal s">S</span>
-              <span class="cardinal w">W</span>
-              <span class="compass-ring"></span>
-              <span class="needle" id="needle">
-                <span class="needle-north"></span>
-                <span class="needle-south"></span>
-              </span>
-              <span class="pin-ball"></span>
-            </div>
-            <span class="compass-readout" id="compassDeg">0&deg;</span>
-            <span class="hint">move your cursor</span>
-          </div>
-          <p class="label">Compass</p>
-        </li>
-
-        <!-- Equalizer -->
-        <li class="experiment" data-reveal>
-          <div class="surface surface--dark surface-eq" id="eqCard">
-            <div class="eq" id="eq" aria-hidden="true"></div>
-            <button class="eq-toggle" id="eqToggle" type="button" aria-pressed="false">
-              <span class="eq-dot"></span><span class="eq-toggle-text">pause</span>
-            </button>
-          </div>
-          <p class="label">Equalizer</p>
+          <a class="experiment-link" href="playground/equalizer/">
+            <span class="experiment-preview preview-equalizer" aria-hidden="true"><span class="mini-equalizer"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+            <span class="experiment-name">Equalizer</span>
+            <span class="experiment-description">Choose a YouTube song and watch the bars respond.</span>
+            <span class="experiment-action">Open project <span aria-hidden="true">↗</span></span>
+          </a>
         </li>
       </ul>
     </section>
