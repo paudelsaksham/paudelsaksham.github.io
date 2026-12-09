@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Saksham Paudel, a grade 8 student who loves numbers, chess, and building little things for the web.">
+  <meta name="theme-color" content="#fbfaf7" id="themeColor">
+  <title>saksham.</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231b1c1e'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='20' font-style='italic' fill='%23fbfaf7' text-anchor='middle'%3Es%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Public+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <nav class="nav-pill" aria-label="Sections">
+      <a class="nav-link is-active" href="#home" aria-label="Home" aria-current="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 10.6 12 3l9 7.6"/>
+          <path d="M5.2 9.4V21h13.6V9.4"/>
+        </svg>
+        <span>Home</span>
+      </a>
+      <a class="nav-link" href="#projects" aria-label="Projects">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>
+        </svg>
+        <span>Projects</span>
+      </a>
+      <a class="nav-link" href="#playground" aria-label="Playground">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+          <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
+          <rect x="3.5" y="13.5" width="7" height="7" rx="2"/>
+          <rect x="13.5" y="13.5" width="7" height="7" rx="2"/>
+        </svg>
+        <span>Playground</span>
+      </a>
+      <a class="nav-link" href="#contact" aria-label="Say hi">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/>
+        </svg>
+        <span>Say hi</span>
+      </a>
+    </nav>
+  </header>
+  <button class="theme-toggle" id="themeToggle" type="button" role="switch" aria-label="Dark mode" aria-checked="false" title="Dark mode">
+    <span class="theme-toggle-track" aria-hidden="true">
+      <svg class="theme-icon icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>
+      </svg>
+      <span class="theme-toggle-knob"></span>
+      <svg class="theme-icon icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M20.2 15.3A8.4 8.4 0 0 1 8.7 3.8 8.5 8.5 0 1 0 20.2 15.3z"/>
+      </svg>
+    </span>
+  </button>
+
+  <main>
+    <section class="hero" id="home">
+      <canvas class="ambient" id="ambient" aria-hidden="true"></canvas>
+      <img class="hero-art" src="assets/chess.webp" alt="" aria-hidden="true" width="837" height="516" decoding="async">
+
+      <div class="intro">
+        <p class="hey">Hey,</p>
+        <h1>
+          I'm <span class="name" title="That's me">Saksham</span>, a grade&nbsp;8 student and
+          <span class="script-word">chess player</span>.
+        </h1>
+        <p class="lede">
+          I like
+          <span class="accent-word">solving problems<span class="accent-icon sigma">&#8721;</span></span>
+          and playing chess. The small details, like
+          <span class="accent-word">a single good move<span class="accent-icon knight-ico">&#9822;</span></span>,
+          are what make everything
+          <span class="accent-word">click<span class="accent-icon spark">&#10022;</span></span>.
+        </p>
+        <p class="contact">
+          Have a look around, or
+          <a href="#contact">say hi</a>.
+        </p>
+      </div>
+
+      <div class="hero-foot">
+        <span class="scroll-cue"><i></i>scroll</span>
+        <span class="hero-note">practising for the next tournament</span>
+      </div>
+    </section>
+
+    <section class="projects" id="projects">
+      <div class="section-head">
+        <div class="section-heading">
+          <h2 class="section-title">projects</h2>
+          <p class="section-note">journals, experiments, and things I'm still building</p>
+        </div>
+      </div>
+
+      <ul class="project-list">
+        <li>
+          <a class="project" href="https://github.com/paudelsaksham/Daily365" target="_blank" rel="noopener">
+            <span class="project-name">Daily365</span>
+            <span class="project-desc">A photo a day since October 2025.</span>
+            <span class="project-meta">photo journal, since 2025</span>
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="https://github.com/paudelsaksham/daily-logs" target="_blank" rel="noopener">
+            <span class="project-name">Daily logs</span>
+            <span class="project-desc">Handwritten pages about my days, one at a time, from Asoj 10 onward.</span>
+            <span class="project-meta">handwritten log, since 2025</span>
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+            </svg>
+          </a>
+        </li>
+        <li>
+          <a class="project" href="#playground">
+            <span class="project-name">Playground</span>
+            <span class="project-desc">Seven tiny toys living on this page, including a knight, a clock, and a piano.</span>
+            <span class="project-meta">this site, 2026</span>
+            <svg class="project-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+            </svg>
+          </a>
+        </li>
+      </ul>
+
+      <p class="projects-foot">The journals live on <a href="https://github.com/paudelsaksham" target="_blank" rel="noopener">GitHub&nbsp;&#8599;</a>.</p>
+    </section>
+
+    <section class="playground" id="playground">
+      <header class="section-head playground-head">
+        <div class="section-heading">
+          <h2 class="section-title">playground</h2>
+          <p class="section-note">small things to poke at</p>
+        </div>
+        <div class="tray-nav">
+          <button class="tray-btn" id="prevBtn" type="button" aria-label="Previous experiment" disabled>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M19 12H5"/><path d="m11 6-6 6 6 6"/>
+            </svg>
+          </button>
+          <button class="tray-btn" id="nextBtn" type="button" aria-label="Next experiment">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M5 12h14"/><path d="m13 6 6 6-6 6"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <ul class="tray" id="tray" tabindex="0" aria-label="Interactive experiments">
+        <!-- Feature image -->
+        <li class="proto" data-reveal>
+          <div class="surface surface--dark surface-feature">
+            <img class="feature-img" src="assets/chess.webp" alt="Chess artwork" width="837" height="516" decoding="async">
+          </div>
+          <p class="label">Chess</p>
+        </li>
+
+        <!-- Knight -->
+        <li class="proto" data-reveal>
+          <div class="surface surface-knight">
+            <div class="board" id="board" aria-hidden="true">
+              <span class="landing" id="landing"></span>
+              <span class="knight" id="knight" aria-hidden="true">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                  <text x="50" y="80" text-anchor="middle" font-size="90" font-family="Georgia, 'DejaVu Serif', 'Noto Sans Symbols 2', serif" fill="currentColor">&#9822;</text>
+                </svg>
+              </span>
+            </div>
+            <span class="hint">click to move</span>
+          </div>
+          <p class="label">Knight</p>
+        </li>
+
+        <!-- Clock -->
+        <li class="proto" data-reveal>
+          <div class="surface surface--dark surface-clock">
+            <div class="clock" id="clock">
+              <div class="ticks" id="ticks"></div>
+              <span class="hand hour" id="hourHand"></span>
+              <span class="hand minute" id="minuteHand"></span>
+              <span class="hand second" id="secondHand"></span>
+              <span class="pin"></span>
+            </div>
+            <span class="digital" id="digital">--:--</span>
+          </div>
+          <p class="label">Clock</p>
+        </li>
+
+        <!-- Piano -->
+        <li class="proto" data-reveal>
+          <div class="surface surface-piano">
+            <div class="piano-head" aria-hidden="true">
+              <span class="music-note">&#9835;</span>
+            </div>
+            <div class="piano" id="piano">
+              <div class="keys">
+                <button class="key white" type="button" data-freq="261.63" aria-label="C"></button>
+                <button class="key white" type="button" data-freq="293.66" aria-label="D"></button>
+                <button class="key white" type="button" data-freq="329.63" aria-label="E"></button>
+                <button class="key white" type="button" data-freq="349.23" aria-label="F"></button>
+                <button class="key white" type="button" data-freq="392.00" aria-label="G"></button>
+                <button class="key white" type="button" data-freq="440.00" aria-label="A"></button>
+                <button class="key white" type="button" data-freq="493.88" aria-label="B"></button>
+                <button class="key white" type="button" data-freq="523.25" aria-label="C"></button>
+                <button class="key black" type="button" data-freq="277.18" aria-label="C sharp" style="left:12.5%"></button>
+                <button class="key black" type="button" data-freq="311.13" aria-label="D sharp" style="left:25%"></button>
+                <button class="key black" type="button" data-freq="369.99" aria-label="F sharp" style="left:50%"></button>
+                <button class="key black" type="button" data-freq="415.30" aria-label="G sharp" style="left:62.5%"></button>
+                <button class="key black" type="button" data-freq="466.16" aria-label="A sharp" style="left:75%"></button>
+              </div>
+            </div>
+            <span class="hint">tap the keys</span>
+          </div>
+          <p class="label">Piano</p>
+        </li>
+
+        <!-- Counter -->
+        <li class="proto" data-reveal>
+          <div class="surface surface-counter" id="counterCard" role="button" tabindex="0" aria-label="Tap counter">
+            <button class="reset" id="resetBtn" type="button">reset</button>
+            <div class="count-ring" aria-hidden="true"></div>
+            <div class="count" id="count" aria-live="polite">0</div>
+            <div class="count-label">taps</div>
+            <span class="hint">click anywhere</span>
+          </div>
+          <p class="label">Counter</p>
+        </li>
+
+        <!-- Dice -->
+        <li class="proto" data-reveal>
+          <div class="surface surface-dice">
+            <button class="die" id="die" type="button" aria-label="Roll the dice" data-face="5">
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+              <span class="pip"></span><span class="pip"></span><span class="pip"></span>
+            </button>
+            <span class="hint">click to roll</span>
+          </div>
+          <p class="label">Dice</p>
+        </li>
+
+        <!-- Compass -->
+        <li class="proto" data-reveal>
+          <div class="surface surface-compass" id="compassCard">
+            <div class="compass" id="compass">
+              <span class="cardinal n">N</span>
+              <span class="cardinal e">E</span>
+              <span class="cardinal s">S</span>
+              <span class="cardinal w">W</span>
+              <span class="compass-ring"></span>
+              <span class="needle" id="needle">
+                <span class="needle-north"></span>
+                <span class="needle-south"></span>
+              </span>
+              <span class="pin-ball"></span>
+            </div>
+            <span class="compass-readout" id="compassDeg">0&deg;</span>
+            <span class="hint">move your cursor</span>
+          </div>
+          <p class="label">Compass</p>
+        </li>
+
+        <!-- Equalizer -->
+        <li class="proto" data-reveal>
+          <div class="surface surface--dark surface-eq" id="eqCard">
+            <div class="eq" id="eq" aria-hidden="true"></div>
+            <button class="eq-toggle" id="eqToggle" type="button" aria-pressed="false">
+              <span class="eq-dot"></span><span class="eq-toggle-text">pause</span>
+            </button>
+          </div>
+          <p class="label">Equalizer</p>
+        </li>
+      </ul>
+
+      <p class="swipe-hint" aria-hidden="true">drag to explore</p>
+    </section>
+
+    <section class="contact-section" id="contact">
+      <div class="contact-inner">
+        <h2 class="section-title contact-title">say hi</h2>
+        <div class="contact-body">
+          <p class="contact-copy">
+            I'm always up for a game of chess, a tricky math problem, or a chat about
+            something you're making.
+          </p>
+          <a class="contact-btn" href="https://github.com/paudelsaksham" target="_blank" rel="noopener">
+            Find me on GitHub
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17 17 7"/><path d="M8 7h9v9"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p class="peace">peace out</p>
+      <p class="colophon">&copy; <span id="year"></span> Saksham Paudel. Made with care. <a href="#home">Back to top</a></p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
