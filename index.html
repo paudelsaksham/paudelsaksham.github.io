@@ -13,25 +13,36 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <svg class="svg-definitions" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="student-liquid-filter" x="-25%" y="-40%" width="150%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency=".018 .03" numOctaves="2" seed="8" result="liquidNoise"/>
+        <feDisplacementMap in="SourceGraphic" in2="liquidNoise" scale="0" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="perspective-grid" aria-hidden="true">
+    <div class="perspective-grid__plane"></div>
+  </div>
   <div class="grain" aria-hidden="true"></div>
 
   <header class="nav">
     <div class="nav-pill">
       <nav class="nav-links" aria-label="Sections">
-        <a class="nav-link is-active" href="#home" aria-label="Home" aria-current="page">
+        <a class="nav-link nav-link--glitch is-active" href="#home" aria-label="Home" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 10.6 12 3l9 7.6"/>
             <path d="M5.2 9.4V21h13.6V9.4"/>
           </svg>
           <span>Home</span>
         </a>
-        <a class="nav-link" href="#projects" aria-label="Projects">
+        <a class="nav-link nav-link--glitch" href="#projects" aria-label="Projects">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2.5h6.5A2.5 2.5 0 0 1 21 10v7.5a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>
           </svg>
           <span>Projects</span>
         </a>
-        <a class="nav-link" href="#playground" aria-label="Playground">
+        <a class="nav-link nav-link--glitch" href="#playground" aria-label="Playground">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
             <rect x="3.5" y="3.5" width="7" height="7" rx="2"/>
             <rect x="13.5" y="3.5" width="7" height="7" rx="2"/>
@@ -40,7 +51,7 @@
           </svg>
           <span>Playground</span>
         </a>
-        <a class="nav-link" href="#contact" aria-label="Say hi">
+        <a class="nav-link nav-link--glitch" href="#contact" aria-label="Say hi">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/>
           </svg>
@@ -66,7 +77,16 @@
         <div class="intro">
           <p class="hey">Hey,</p>
           <h1>
-            I'm <span class="name" title="That's me">Saksham</span>, a grade&nbsp;8
+            I'm
+            <span class="about-tooltip">
+              <button class="name about-tooltip__trigger" type="button" aria-describedby="saksham-about-tooltip" aria-expanded="false">Saksham</button>
+              <span class="about-tooltip__bubble" id="saksham-about-tooltip" role="tooltip" aria-hidden="true">
+                <svg viewBox="0 0 400 300" aria-hidden="true">
+                  <path d="M 199,21.9 C 152,22.2 109,35.7 78.8,57.4 48,79.1 29,109 29,142 29,172 45.9,201 73.6,222 101,243 140,258 183,260 189,270 200,282 200,282 200,282 211,270 217,260 261,258 299,243 327,222 354,201 371,172 371,142 371,109 352,78.7 321,57 290,35.3 247,21.9 199,21.9 Z"/>
+                </svg>
+                <span class="about-tooltip__content">I like solving problems and turning ideas into little projects.</span>
+              </span>
+            </span>, a grade&nbsp;8
             <span class="student-word">student</span>.
           </h1>
           <p class="lede">I play chess, solve math problems, and build small projects for the web.</p>
@@ -75,17 +95,9 @@
             <a href="#contact">say hi</a>.
           </p>
         </div>
-        <img class="hero-art" src="assets/me.webp" alt="Saksham waving" width="837" height="516" decoding="async">
-      </div>
-
-      <div class="hero-foot">
-        <span class="hero-note">
-          i am totally dumb
-          <svg class="hero-art-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M5 20c5-4 8-9 10-16"/>
-            <path d="m15 4 1 6m-1-6-6 1"/>
-          </svg>
-        </span>
+        <div class="hero-photo">
+          <img class="hero-art" src="assets/me.webp" alt="Saksham waving" width="837" height="516" decoding="async">
+        </div>
       </div>
     </section>
 
@@ -101,8 +113,16 @@
         <li>
           <a class="project project--daily365" href="https://github.com/paudelsaksham/Daily365" target="_blank" rel="noopener">
             <span class="project-art project-art--daily365" aria-hidden="true">
-              <span class="project-viewfinder"><span class="project-art-number">365</span></span>
-              <span class="project-art-caption">a photo a day</span>
+              <span class="photo-stack">
+                <span class="photo-print">
+                  <span class="photo-landscape">
+                    <span class="photo-sun"></span>
+                    <span class="photo-ridge photo-ridge--distant"></span>
+                    <span class="photo-ridge photo-ridge--near"></span>
+                  </span>
+                  <span class="photo-caption">Daily365</span>
+                </span>
+              </span>
             </span>
             <span class="project-content">
               <span class="project-topline">
@@ -119,9 +139,13 @@
         <li>
           <a class="project project--daily-logs" href="https://github.com/paudelsaksham/daily-logs" target="_blank" rel="noopener">
             <span class="project-art project-art--daily-logs" aria-hidden="true">
-              <span class="project-note-sheet">
-                <span class="project-note-date">Asoj 10</span>
-                <span class="project-note-lines"></span>
+              <span class="notebook-open">
+                <span class="notebook-page notebook-page--left"></span>
+                <span class="notebook-page notebook-page--right">
+                  <span class="notebook-date">Asoj 10</span>
+                  <span class="notebook-writing"></span>
+                </span>
+                <span class="notebook-binding"></span>
               </span>
             </span>
             <span class="project-content">
@@ -138,8 +162,27 @@
         </li>
         <li>
           <a class="project project--periodic" href="https://github.com/paudelsaksham/periodic" target="_blank" rel="noopener">
-            <span class="project-art project-art--periodic">
-              <img class="project-photo" src="assets/periodic-table.webp" alt="Periodic Table showing all 118 elements in color-coded groups" width="1440" height="810" loading="lazy" decoding="async">
+            <span class="project-art project-art--periodic" aria-hidden="true">
+              <span class="elements-matrix">
+                <span class="element-cell"><span>1</span><strong>H</strong></span>
+                <span class="element-cell element-cell--warm"><span>2</span><strong>He</strong></span>
+                <span class="element-cell element-cell--warm"><span>3</span><strong>Li</strong></span>
+                <span class="element-cell"><span>4</span><strong>Be</strong></span>
+                <span class="element-cell element-cell--blue"><span>5</span><strong>B</strong></span>
+                <span class="element-cell element-cell--blue"><span>6</span><strong>C</strong></span>
+                <span class="element-cell element-cell--blue"><span>7</span><strong>N</strong></span>
+                <span class="element-cell element-cell--blue"><span>8</span><strong>O</strong></span>
+                <span class="element-cell element-cell--warm"><span>9</span><strong>F</strong></span>
+                <span class="element-cell element-cell--warm"><span>10</span><strong>Ne</strong></span>
+                <span class="element-cell element-cell--warm"><span>11</span><strong>Na</strong></span>
+                <span class="element-cell"><span>12</span><strong>Mg</strong></span>
+                <span class="element-cell element-cell--blue"><span>13</span><strong>Al</strong></span>
+                <span class="element-cell element-cell--blue"><span>14</span><strong>Si</strong></span>
+                <span class="element-cell element-cell--blue"><span>15</span><strong>P</strong></span>
+                <span class="element-cell element-cell--blue"><span>16</span><strong>S</strong></span>
+                <span class="element-cell element-cell--warm"><span>17</span><strong>Cl</strong></span>
+                <span class="element-cell element-cell--warm"><span>18</span><strong>Ar</strong></span>
+              </span>
             </span>
             <span class="project-content">
               <span class="project-topline">
@@ -156,7 +199,20 @@
         <li>
           <a class="project project--playground" href="#playground">
             <span class="project-art project-art--playground" aria-hidden="true">
-              <span class="project-chessboard"><span class="project-knight">&#9822;</span></span>
+              <span class="playground-desk">
+                <span class="playground-tool playground-tool--chess">
+                  <span class="mini-board"><span class="mini-knight">&#9822;</span></span>
+                </span>
+                <span class="playground-tool playground-tool--clock">
+                  <span class="mini-clock"><span class="mini-clock-hand"></span></span>
+                </span>
+                <span class="playground-tool playground-tool--piano">
+                  <span class="mini-piano"><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
+                <span class="playground-tool playground-tool--equalizer">
+                  <span class="mini-bars"><i></i><i></i><i></i><i></i><i></i></span>
+                </span>
+              </span>
             </span>
             <span class="project-content">
               <span class="project-topline">
@@ -257,6 +313,43 @@
         </svg>
       </a>
     </footer>
+
+    <aside class="site-assistant" aria-label="Ask about Saksham">
+      <section class="assistant-panel" id="assistantPanel" aria-labelledby="assistantTitle" hidden>
+        <header class="assistant-header">
+          <div>
+            <h2 id="assistantTitle">Ask about Saksham</h2>
+            <p>Answers from this site only</p>
+          </div>
+          <button class="assistant-close" type="button" aria-label="Close assistant">&times;</button>
+        </header>
+        <div class="assistant-messages" id="assistantMessages" role="log" aria-live="polite" aria-relevant="additions text">
+          <div class="assistant-message assistant-message--bot">
+            <p>Hi! I can tell you about Saksham’s interests, projects, and public links. I only use information shared on this site.</p>
+          </div>
+        </div>
+        <div class="assistant-suggestions" role="group" aria-label="Try asking">
+          <button type="button" data-assistant-question="What does Saksham like?">What does he like?</button>
+          <button type="button" data-assistant-question="What has Saksham built?">What has he built?</button>
+          <button type="button" data-assistant-question="Where can I find Saksham?">His public links</button>
+        </div>
+        <form class="assistant-form" id="assistantForm">
+          <label class="assistant-sr-only" for="assistantInput">Ask a question about Saksham</label>
+          <input id="assistantInput" name="question" type="text" maxlength="240" autocomplete="off" placeholder="Ask about Saksham">
+          <button class="assistant-send" type="submit" aria-label="Send question" title="Send question">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19V5"/><path d="m6 11 6-6 6 6"/>
+            </svg>
+          </button>
+        </form>
+      </section>
+      <button class="assistant-toggle" id="assistantToggle" type="button" aria-expanded="false" aria-controls="assistantPanel">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.6L3 21l1.9-5.6A8.5 8.5 0 1 1 21 11.5z"/>
+        </svg>
+        <span>Ask about Saksham</span>
+      </button>
+    </aside>
   </main>
 
   <script src="script.js"></script>
